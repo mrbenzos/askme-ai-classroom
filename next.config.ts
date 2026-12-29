@@ -78,6 +78,38 @@ const nextConfig: NextConfig = {
   experimental: {
     proxyClientMaxBodySize: '200mb',
   },
+  webpack(config, { nextRuntime }) {
+    if (nextRuntime === 'edge') {
+      config.resolve.fallback = {
+        ...config.resolve.fallback,
+        fs: false,
+        path: false,
+        crypto: false,
+        os: false,
+        stream: false,
+        worker_threads: false,
+        http: false,
+        https: false,
+        net: false,
+        tls: false,
+        dns: false,
+        child_process: false,
+        'node:fs': false,
+        'node:os': false,
+        'node:path': false,
+        'node:url': false,
+        'node:crypto': false,
+        'node:stream': false,
+        'node:worker_threads': false,
+        'node:http': false,
+      };
+      config.resolve.alias = {
+        ...config.resolve.alias,
+        '@napi-rs/canvas': false,
+      };
+    }
+    return config;
+  },
   async headers() {
     const extraAncestors = process.env.ALLOWED_FRAME_ANCESTORS?.trim();
     const frameAncestors = extraAncestors ? `'self' ${extraAncestors}` : "'self'";
