@@ -78,14 +78,14 @@ const nextConfig: NextConfig = {
   experimental: {
     proxyClientMaxBodySize: '200mb',
   },
-  webpack(config, { nextRuntime }) {
+  webpack(config, { nextRuntime, webpack }) {
     if (nextRuntime === 'edge') {
       const nodeBuiltins = [
         'assert', 'async_hooks', 'buffer', 'child_process', 'constants', 'crypto',
-        'dgram', 'dns', 'events', 'fs', 'fs/promises', 'http', 'http2', 'https',
+        'dgram', 'dns', 'dns/promises', 'events', 'fs', 'fs/promises', 'http', 'http2', 'https',
         'module', 'net', 'os', 'path', 'perf_hooks', 'process', 'querystring',
-        'readline', 'stream', 'string_decoder', 'timers', 'tls', 'tty', 'url',
-        'util', 'vm', 'worker_threads', 'zlib',
+        'readline', 'stream', 'stream/promises', 'string_decoder', 'timers', 'timers/promises',
+        'tls', 'tty', 'url', 'util', 'vm', 'worker_threads', 'zlib',
       ];
       const fallbacks: Record<string, false> = {};
       for (const mod of nodeBuiltins) {
@@ -100,6 +100,11 @@ const nextConfig: NextConfig = {
         ...config.resolve.alias,
         '@napi-rs/canvas': false,
       };
+      config.plugins = config.plugins || [];
+      config.plugins.push(
+        new webpack.IgnorePlugin({ resourceRegExp: /^node:/ }),
+        new webpack.IgnorePlugin({ resourceRegExp: /^undici$/ }),
+      );
     }
     return config;
   },
