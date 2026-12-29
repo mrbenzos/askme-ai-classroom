@@ -78,8 +78,8 @@ const nextConfig: NextConfig = {
   experimental: {
     proxyClientMaxBodySize: '200mb',
   },
-  webpack(config, { nextRuntime, webpack }) {
-    if (nextRuntime === 'edge') {
+  webpack(config, { isServer, nextRuntime, webpack }) {
+    if (nextRuntime === 'edge' || !isServer) {
       const nodeBuiltins = [
         'assert', 'async_hooks', 'buffer', 'child_process', 'constants', 'crypto',
         'dgram', 'dns', 'dns/promises', 'events', 'fs', 'fs/promises', 'http', 'http2', 'https',
