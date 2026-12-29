@@ -114,6 +114,10 @@ RUN addgroup --system --gid 1001 nodejs && \
 COPY --from=builder /app/public ./public
 COPY --from=builder --chown=nextjs:nodejs /app/.next/standalone ./
 COPY --from=builder --chown=nextjs:nodejs /app/.next/static ./.next/static
+COPY --from=builder --chown=nextjs:nodejs /app/lib/prompts ./lib/prompts
+COPY --from=builder --chown=nextjs:nodejs /app/packages/@openmaic/generation/templates ./packages/@openmaic/generation/templates
+COPY --from=builder --chown=nextjs:nodejs /app/packages/@openmaic/generation/snippets ./packages/@openmaic/generation/snippets
+COPY --from=builder --chown=nextjs:nodejs /app/packages/@openmaic/generation/prompts-pbl ./packages/@openmaic/generation/prompts-pbl
 
 # The app persists classrooms, classroom media, and usage records under
 # ./data, which docker-compose.yml mounts as the openmaic-data named volume.
