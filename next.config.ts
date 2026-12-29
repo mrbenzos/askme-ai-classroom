@@ -80,28 +80,21 @@ const nextConfig: NextConfig = {
   },
   webpack(config, { nextRuntime }) {
     if (nextRuntime === 'edge') {
+      const nodeBuiltins = [
+        'assert', 'async_hooks', 'buffer', 'child_process', 'constants', 'crypto',
+        'dgram', 'dns', 'events', 'fs', 'fs/promises', 'http', 'http2', 'https',
+        'module', 'net', 'os', 'path', 'perf_hooks', 'process', 'querystring',
+        'readline', 'stream', 'string_decoder', 'timers', 'tls', 'tty', 'url',
+        'util', 'vm', 'worker_threads', 'zlib',
+      ];
+      const fallbacks: Record<string, false> = {};
+      for (const mod of nodeBuiltins) {
+        fallbacks[mod] = false;
+        fallbacks[`node:${mod}`] = false;
+      }
       config.resolve.fallback = {
         ...config.resolve.fallback,
-        fs: false,
-        path: false,
-        crypto: false,
-        os: false,
-        stream: false,
-        worker_threads: false,
-        http: false,
-        https: false,
-        net: false,
-        tls: false,
-        dns: false,
-        child_process: false,
-        'node:fs': false,
-        'node:os': false,
-        'node:path': false,
-        'node:url': false,
-        'node:crypto': false,
-        'node:stream': false,
-        'node:worker_threads': false,
-        'node:http': false,
+        ...fallbacks,
       };
       config.resolve.alias = {
         ...config.resolve.alias,
