@@ -1422,7 +1422,7 @@ export function ClassicHomePage({ maxDocumentBytes }: { maxDocumentBytes: number
                               onCancelDelete={() => setPendingDeleteId(null)}
                               onClick={() => {
                                 setHistoryOpen(false);
-                                router.push(courseRunHref(run));
+                                window.location.assign(courseRunHref(run));
                               }}
                             />
                           </motion.div>
@@ -1454,7 +1454,7 @@ export function ClassicHomePage({ maxDocumentBytes }: { maxDocumentBytes: number
                             onClick={() => {
                               setHistoryOpen(false);
                               const run = runByStageId.get(classroom.id);
-                              router.push(run ? courseRunHref(run) : `/classroom/${classroom.id}`);
+                              window.location.assign(run ? courseRunHref(run) : `/classroom/${classroom.id}`);
                             }}
                             overlay={
                               <>

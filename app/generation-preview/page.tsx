@@ -178,7 +178,7 @@ function GenerationPreviewContent() {
   useEffect(() => {
     if (!view?.stageId || agentRevealPending || confirmConflict) return;
     if (view.state === 'ended') return;
-    router.replace(`/classroom/${encodeURIComponent(view.stageId)}`);
+    window.location.replace(`/classroom/${encodeURIComponent(view.stageId)}`);
   }, [view?.stageId, view?.state, agentRevealPending, confirmConflict, router]);
 
   // A Retry is queued until a step starts after it (a media item in flight
