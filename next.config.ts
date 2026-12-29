@@ -76,10 +76,19 @@ const nextConfig: NextConfig = {
       ...(process.env.OPENMAIC_DEV_ORIGINS ?? '').split(',').map((origin) => origin.trim()),
     ].filter(Boolean),
   ],
+  productionBrowserSourceMaps: false,
   experimental: {
     proxyClientMaxBodySize: '200mb',
+    cpus: 1,
+    memoryBasedWorkersCount: true,
+    webpackBuildWorker: true,
+    webpackMemoryOptimizations: true,
   },
-  webpack(config, { isServer, nextRuntime, webpack }) {
+  webpack(config, { dev, isServer, nextRuntime, webpack }) {
+    if (!dev) {
+      config.cache = false;
+      config.parallelism = 1;
+    }
     if (nextRuntime === 'edge' || !isServer) {
       const nodeBuiltins = [
         'assert', 'async_hooks', 'buffer', 'child_process', 'constants', 'crypto',
