@@ -85,7 +85,8 @@ COPY . .
 # memory, so it does not by itself prevent a host- or VM-level OOM.
 RUN NODE_OPTIONS=--max-old-space-size=1024 pnpm run build:packages
 
-RUN pnpm build
+ENV NEXT_TELEMETRY_DISABLED=1
+RUN NODE_OPTIONS=--max-old-space-size=4096 sh -c "node scripts/sync-interactive-assets.mjs && node scripts/prepare-code-editor.mjs && node scripts/assert-vendor-maic-importer.mjs && node scripts/build-standalone-player.mjs && ./node_modules/.bin/next build --webpack"
 
 # ---- Stage 4: Runner ----
 FROM node:22-alpine AS runner
